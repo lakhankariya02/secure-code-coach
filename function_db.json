@@ -1,0 +1,108 @@
+{
+  "strcpy": {
+    "risk": "High",
+    "complexity": "O(n)",
+    "category": "Unsafe",
+    "suggestion": "strncpy or strlcpy",
+    "description": "Copies a C-string without bounds checking, which can cause buffer overflows.",
+    "docsLink": "https://en.cppreference.com/w/c/string/byte/strcpy"
+  },
+  
+  "gets": {
+    "risk": "Critical",
+    "complexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "category": "Unsafe",
+    "suggestion": "fgets",
+    "description": "Reads a line from stdin into the buffer without checking size.",
+    "docsLink": "https://en.cppreference.com/w/c/io/gets"
+  },
+  "sprintf": {
+    "risk": "High",
+    "complexity": "O(n)",
+    "category": "Unsafe",
+    "suggestion": "snprintf",
+    "description": "Writes formatted data to a string without bounds checking.",
+    "docsLink": "https://en.cppreference.com/w/c/io/fprintf"
+  },
+  "strcat": {
+    "risk": "High",
+    "complexity": "O(n)",
+    "category": "Unsafe",
+    "suggestion": "strncat",
+    "description": "Appends a C-string without bounds checking, which can overflow.",
+    "docsLink": "https://en.cppreference.com/w/c/string/byte/strcat"
+  },
+  "memcpy": {
+    "risk": "Moderate",
+    "complexity": "O(n)",
+    "category": "Performance",
+    "suggestion": "memmove (if overlapping)",
+    "description": "Performs a raw memory copy; ensure buffer sizes are correct.",
+    "docsLink": "https://en.cppreference.com/w/c/string/byte/memcpy"
+  },
+  "scanf": {
+    "risk": "High",
+    "complexity": "O(n)",
+    "category": "Input Validation",
+    "suggestion": "fgets + sscanf",
+    "description": "Can cause buffer overflow if format specifier isn’t bounded.",
+    "docsLink": "https://en.cppreference.com/w/c/io/fscanf"
+  },
+  "strtok": {
+    "risk": "Moderate",
+    "complexity": "O(n)",
+    "category": "Thread Safety",
+    "suggestion": "strtok_r",
+    "description": "Modifies original string and is not thread-safe.",
+    "docsLink": "https://en.cppreference.com/w/c/string/byte/strtok"
+  },
+  "tmpnam": {
+    "risk": "High",
+    "complexity": "O(1)",
+    "category": "Security",
+    "suggestion": "mkstemp",
+    "description": "Can cause race conditions leading to file overwrites.",
+    "docsLink": "https://en.cppreference.com/w/c/io/tmpnam"
+  },
+  "vsprintf": {
+    "risk": "High",
+    "complexity": "O(n)",
+    "category": "Unsafe",
+    "suggestion": "vsnprintf",
+    "description": "Writes formatted data without size limits.",
+    "docsLink": "https://en.cppreference.com/w/c/variadic/vsprintf"
+  },
+  "realpath": {
+    "risk": "Moderate",
+    "complexity": "O(n)",
+    "category": "Buffer Overflow",
+    "suggestion": "realpath with NULL second argument (allocates safely)",
+    "description": "Requires large enough buffer to store full resolved path.",
+    "docsLink": "https://man7.org/linux/man-pages/man3/realpath.3.html"
+  },
+  "asctime": {
+    "risk": "Moderate",
+    "complexity": "O(1)",
+    "category": "Thread Safety",
+    "suggestion": "asctime_r",
+    "description": "Returns a pointer to a static buffer which is not thread-safe.",
+    "docsLink": "https://en.cppreference.com/w/c/chrono/asctime"
+  },
+  "ctime": {
+    "risk": "Moderate",
+    "complexity": "O(1)",
+    "category": "Thread Safety",
+    "suggestion": "ctime_r",
+    "description": "Returns a static string that is not thread-safe.",
+    "docsLink": "https://en.cppreference.com/w/c/chrono/ctime"
+  },
+  "localtime": {
+    "risk": "Moderate",
+    "complexity": "O(1)",
+    "category": "Thread Safety",
+    "suggestion": "localtime_r",
+    "description": "Returns pointer to static struct not safe in multithreaded code.",
+    "docsLink": "https://en.cppreference.com/w/c/chrono/localtime"
+  }
+}

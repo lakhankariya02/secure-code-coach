@@ -1,0 +1,65 @@
+{
+  "name": "secure-code-coach",
+  "displayName": "Secure Code Coach",
+  "description": "Helps C/C++ developers write secure code by flagging unsafe functions, suggesting safer alternatives, and providing inline explanations using AI.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",  
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:secureCodeCoach.askAI",
+    "onCommand:secureCodeCoach.showFixPreview",
+    "onCommand:secureCodeCoach.showDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      { "id": "c", "extensions": [".c"] },
+      { "id": "cpp", "extensions": [".cpp"] }
+    ],
+    "codeActions": [
+      {
+        "language": "c",
+        "kind": "quickfix",
+        "title": "Suggest safe alternative"
+      },
+      {
+        "language": "cpp",
+        "kind": "quickfix",
+        "title": "Suggest safe alternative"
+      }
+    ],
+    "commands": [
+      {
+        "command": "secureCodeCoach.askAI",
+        "title": "💡 Ask Secure Code Coach AI"
+      },
+      {
+        "command": "secureCodeCoach.showExplanation",
+        "title": "📘 Show Security Explanation"
+      },
+      {
+        "command": "secureCodeCoach.showFixPreview",
+        "title": "🔧 Show Secure Fix Preview"
+      },
+      {
+        "command": "secureCodeCoach.showDashboard",
+        "title": "📊 Show Secure Coding Dashboard"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^4.9.5",
+    "tslint": "^6.1.3"
+  },
+  "dependencies": {}
+}
